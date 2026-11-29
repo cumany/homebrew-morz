@@ -1,0 +1,30 @@
+cask "morz" do
+  version "0.1.7"
+  sha256 "9fc67860aa985ab6028db6ec300fd5f9b7c7edbbcb8a6099275d4abfb1ea4c85"
+
+  url "https://count.morz.app/v#{version}/Morz_#{version}_universal.dmg?via=brew"
+  name "Morz"
+  desc "WYSIWYG Markdown editor with wiki links"
+  homepage "https://morz.app/"
+
+  livecheck do
+    url "https://dl.morz.app/updates/free.json"
+    regex(/"version"\s*:\s*"\s*v?(\d+(?:\.\d+)+)/i)
+  end
+
+  app "Morz.app"
+
+  caveats <<~EOS
+    未做 Apple 公证，建议带 --no-quarantine 安装：
+      brew install --cask --no-quarantine cumany/morz/morz
+    否则首次打开可能提示“无法验证开发者”，可右键打开，或执行：
+      xattr -dr com.apple.quarantine /Applications/Morz.app
+
+    通过 brew 安装后建议在 设置 › 通用 关闭「自动下载更新」，否则应用内更新会替换
+    /Applications/Morz.app，brew 记录的版本会滞后（不影响使用）。
+
+    卸载：brew uninstall --cask morz
+    zap（清理配置与插件/主题）：brew uninstall --cask --zap morz
+    注意：--zap 不会删除「库」里的笔记（在 WebKit 数据目录），需要时请先在应用内导出。
+  EOS
+end
