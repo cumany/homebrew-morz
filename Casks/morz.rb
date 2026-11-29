@@ -19,7 +19,7 @@ cask "morz" do
   postflight_steps do
     on_macos do
       run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "/Applications/Morz.app"],
-                            must_succeed: false, print_stderr: false
+                            chdir: ".", must_succeed: false, print_stderr: false
     end
   end
 
