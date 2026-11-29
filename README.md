@@ -5,7 +5,7 @@ brew tap cumany/morz
 brew install --cask morz
 ```
 
-- `morz` 是**免费版**（0.1.x），永久免费、无需账号。
+- `morz` 是 0.1.x 线：永久免费、无需账号。
 - 内测版（0.3.x，需要 PKmer 授权）不在这里，见 <https://pkmer.cn/products/morz/>。
 
 ## 未公证说明
