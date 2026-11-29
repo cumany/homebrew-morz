@@ -2,7 +2,7 @@
 
 ```bash
 brew tap cumany/morz
-brew install --cask --no-quarantine morz
+brew install --cask morz
 ```
 
 - `morz` 是**免费版**（0.1.x），永久免费、无需账号。
@@ -10,11 +10,17 @@ brew install --cask --no-quarantine morz
 
 ## 未公证说明
 
-安装包是固定自签名、未做 Apple 公证，所以建议带 `--no-quarantine`；不带的话首次打开可能提示
-「无法验证开发者」，可以右键打开，或执行：
+安装包是固定自签名、未做 Apple 公证。cask 在安装后会尝试移除隔离标记；如果首次打开仍提示
+「无法验证开发者」，右键打开，或执行：
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Morz.app
+```
+
+Homebrew 6 起首次使用第三方 tap 的 cask 可能需要先信任：
+
+```bash
+brew trust --cask cumany/morz/morz
 ```
 
 ## 更新与卸载
