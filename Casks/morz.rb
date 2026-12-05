@@ -1,6 +1,6 @@
 cask "morz" do
-  version "0.1.11"
-  sha256 "d52af43bfe0d734ed05b0da4ec907e6a0608c7607689fd2ebd9f89437488aac7"
+  version "0.1.12"
+  sha256 "a7befda39af60f5c28afcf0ce61686bf87023436cf63cb2aadf133fc858e91d6"
 
   url "https://count.morz.app/v#{version}/Morz_#{version}_universal.dmg?via=brew"
   name "Morz"
